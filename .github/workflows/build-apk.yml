@@ -3,7 +3,8 @@ name: Build Debug APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   build:
@@ -25,7 +26,7 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x ./gradlew || true
 
-      - name: Build APK (create wrapper if missing)
+      - name: Build APK
         run: |
           if [ ! -f "./gradlew" ]; then
             gradle wrapper --gradle-version 8.7 --distribution-type bin
@@ -38,11 +39,3 @@ jobs:
         with:
           name: smart-reminder-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
-```[cite: 15, 18]
-
-Nếu bạn vẫn không thấy ô nhập tên file hoặc GitHub báo lỗi khi lưu `.github/workflows/build-apk.yml`, hãy chụp ảnh màn hình lúc bấm **Commit changes** để đối chiếu.
-
-<ElicitationsGroup message="Nếu thao tác tạo trực tiếp trên web vẫn vướng, chọn nhánh gần nhất:">
-  <Elicitation label="GitHub báo lỗi tên file" query="GitHub báo lỗi hoặc không cho tạo file tên .github/workflows/build-apk.yml. Xử lý sao?"/>
-  <Elicitation label="Không thấy nút Commit" query="Trên màn hình Create new file của GitHub tôi không thấy nút Commit changes. Kiểm tra ở đâu?"/>
-</ElicitationsGroup>
